@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+
+<h2>Edytuj zadanie</h2>
+<form action="/edit/<%= task._id %>" method="post">
+    <label for="title">Tytuł:</label>
+    <input type="text" id="title" name="title" value="<%= task.title %>" required><br>
+    <label for="description">Opis:</label>
+    <input type="text" id="description" name="description" value="<%= task.description %>" required><br>
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+        <option value="do zrobienia" <%= task.status === "do zrobienia" ? "selected" : "" %>>Do zrobienia</option>
+        <option value="w toku" <%= task.status === "w toku" ? "selected" : "" %>>W toku</option>
+        <option value="zakończone" <%= task.status === "zakończone" ? "selected" : "" %>>Zakończone</option>
+    </select><br>
+    <button type="submit">Zatwierdź</button>
+</form>
+
+
+<%- include("../partials/footer") %>
